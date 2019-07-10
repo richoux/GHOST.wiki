@@ -1,4 +1,4 @@
-#Outline
+# Overview
 
 [Introduction](https://github.com/richoux/GHOST/wiki/1.-Introduction)
 
