@@ -1,5 +1,7 @@
-[Introduction](https://github.com/richoux/GHOST/wiki/Introduction)
+#Outline
 
-[A (not so) short CSP/COP/CFN tutorial](https://github.com/richoux/GHOST/wiki/A-(not-so)-short-CSP-COP-CFN-tutorial)
+[Introduction](https://github.com/richoux/GHOST/wiki/1.-Introduction)
 
-[How to use GHOST](https://github.com/richoux/GHOST/wiki/How-to-use-GHOST)
+[A (not so) short CSP/COP/CFN tutorial](https://github.com/richoux/GHOST/wiki/2.-A-(not-so)-short-CSP-COP-CFN-tutorial)
+
+[How to use GHOST](https://github.com/richoux/GHOST/wiki/3.-How-to-use-GHOST)
