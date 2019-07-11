@@ -2,7 +2,7 @@
 
 [Introduction](https://github.com/richoux/GHOST/wiki/1.-Introduction)
 
-[Quick start](https://github.com/richoux/GHOST/wiki/2.-Quick-start)
+[How to install](https://github.com/richoux/GHOST/wiki/2.-How-to-install)
 
 [A (not so) short Constraint Programming tutorial](https://github.com/richoux/GHOST/wiki/3.-A-(not-so)-short-Constraint-Programming-tutorial)
 
