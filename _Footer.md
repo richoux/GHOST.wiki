@@ -1,1 +1,1 @@
-[images/GHOST_banner.png]
+![](images/GHOST_banner.png)
