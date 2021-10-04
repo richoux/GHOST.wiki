@@ -1,0 +1,371 @@
+\documentclass[landscape, 12pt, a4paper]{article}
+
+% Packages
+\usepackage{fancyhdr}           % For header and footer
+\usepackage{multicol}           % Allows multicols in tables
+\usepackage{tabularx}           % Intelligent column widths
+\usepackage{tabulary}           % Used in header and footer
+\usepackage{hhline}             % Border under tables
+\usepackage{graphicx}           % For images
+\usepackage{xcolor}             % For hex colours
+\usepackage{xspace}             % For hex colours
+%\usepackage[utf8x]{inputenc}    % For unicode character support
+\usepackage[T1]{fontenc}        % Without this we get weird character replacements
+\usepackage{colortbl}           % For coloured tables
+\usepackage{setspace}           % For line height
+\usepackage{lastpage}           % Needed for total page number
+\usepackage{seqsplit}           % Splits long words.
+%\usepackage{opensans}          % Can't make this work so far. Shame. Would be lovely.
+\usepackage[normalem]{ulem}     % For underlining links
+% Most of the following are not required for the majority
+% of cheat sheets but are needed for some symbol support.
+\usepackage{amsmath}            % Symbols
+%\usepackage{MnSymbol}           % Symbols
+\usepackage{wasysym}            % Symbols
+\usepackage[english]{babel}     % Languages
+\usepackage{fontspec}
+\usepackage{fullpage}
+
+% Document Info
+\author{Florian Richoux}
+% \pdfinfo{
+%   /Title (GHOST Cheat sheet.pdf)
+%   %/Creator (Cheatography)
+%   /Author (Florian Richoux)
+%   /Subject (GHOST Cheat Sheet)
+% }
+
+% Lengths and widths
+\addtolength{\textwidth}{6cm}
+\addtolength{\textheight}{1cm}
+\addtolength{\hoffset}{-1cm}
+\addtolength{\voffset}{-2.5cm}
+%\setlength{\tabcolsep}{0.3cm} % Space between columns
+\setlength\columnsep{-3cm}
+\setlength{\headsep}{-12pt} % Reduce space between header and content
+\setlength{\headheight}{85pt} % If less, LaTeX automatically increases it
+\renewcommand{\footrulewidth}{0pt} % Remove footer line
+\renewcommand{\headrulewidth}{0pt} % Remove header line
+\renewcommand{\seqinsert}{\ifmmode\allowbreak\else\-\fi} % Hyphens in seqsplit
+% This two commands together give roughly
+% the right line height in the tables
+\renewcommand{\arraystretch}{1.3}
+\onehalfspacing
+
+
+% Commands
+\newcommand{\SetRowColor}[1]{\noalign{\gdef\RowColorName{#1}}\rowcolor{\RowColorName}} % Shortcut for row colour
+\newcommand{\mymulticolumn}[3]{\multicolumn{#1}{>{\columncolor{\RowColorName}}#2}{#3}} % For coloured multi-cols
+\newcolumntype{x}[1]{>{\raggedright}p{#1}} % New column types for ragged-right paragraph columns
+\newcommand{\tn}{\tabularnewline} % Required as custom column type in use
+
+\newcommand{\csp}{\textsc{CSP}\xspace}
+\newcommand{\cop}{\textsc{COP}\xspace}
+\newcommand{\efsp}{\textsc{EFSP}\xspace}
+\newcommand{\efop}{\textsc{EFOP}\xspace}
+
+% Font and Colours
+\definecolor{HeadBackground}{HTML}{333333}
+\definecolor{FootBackground}{HTML}{666666}
+\definecolor{TextColor}{HTML}{333333}
+\definecolor{DarkBackground}{HTML}{458FFF}
+\definecolor{LightBackground}{HTML}{DFEBFF}
+\setmainfont{Ubuntu Medium}
+\setmonofont{Ubuntu Mono}% Ubuntu Mono as 'typewriter' - use \ttfamily or \texttt{}
+\color{TextColor}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhead{} % Set header to blank
+\fancyfoot{} % Set footer to blank
+\fancyhead[L]{
+  \begin{center}
+    \hspace{-3cm}
+    {\fontsize{40}{50}\selectfont \bf{\textcolor{DarkBackground}{\textrm{GHOST Cheat Sheet}}}}
+  \end{center}    
+}
+
+% \fancyhead[L]{
+% \noindent
+% \begin{multicols}{3}
+%   \begin{tabulary}{5.8cm}{C}
+%     % \SetRowColor{DarkBackground}
+%     \vspace{-7pt}
+%     % {\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\noindent
+%     %     \hspace*{-6pt}\includegraphics[width=5.8cm]{../images/GHOST_banner.png}}
+%     % }
+% \end{tabulary}
+% \columnbreak
+%   \centering
+%   \begin{tabulary}{15cm}{C}
+%         \vspace{-2pt}\centering{\Huge{\bf{\textcolor{DarkBackground}{\textrm{GHOST Cheat Sheet}}}}} %\\
+%     %\normalsize{by \textcolor{DarkBackground}{emmajane} via \textcolor{DarkBackground}{\uline{cheatography.com/515/cs/220/}}}
+% \end{tabulary}
+% \end{multicols}
+% }
+
+% \fancyfoot[L]{ \footnotesize
+% \noindent
+% \begin{multicols}{3}
+% \begin{tabulary}{5.8cm}{LL}
+%   \SetRowColor{FootBackground}
+%   \mymulticolumn{2}{p{5.377cm}}{\bf\textcolor{white}{Cheatographer}}  \\
+%   \vspace{-2pt}emmajane \\
+%   \uline{cheatography.com/emmajane} \\
+%   \end{tabulary}
+% \vfill
+% \columnbreak
+% \begin{tabulary}{5.8cm}{L}
+%   \SetRowColor{FootBackground}
+%   \mymulticolumn{1}{p{5.377cm}}{\bf\textcolor{white}{Cheat Sheet}}  \\
+%    \vspace{-2pt}Published 27th January, 2012.\\
+%    Updated 2nd June, 2014.\\
+%    Page {\thepage} of \pageref{LastPage}.
+% \end{tabulary}
+% \vfill
+% \columnbreak
+% \begin{tabulary}{5.8cm}{L}
+%   \SetRowColor{FootBackground}
+%   \mymulticolumn{1}{p{5.377cm}}{\bf\textcolor{white}{Sponsor}}  \\
+%   \SetRowColor{white}
+%   \vspace{-5pt}
+%   %\includegraphics[width=48px,height=48px]{dave.jpeg}
+%   Measure your website readability!\\
+%   www.readability-score.com
+% \end{tabulary}
+% \end{multicols}}
+
+
+
+
+\begin{document}
+\raggedright
+\raggedcolumns
+
+% Set font size to small. Switch to any value
+% from this page to resize cheat sheet text:
+% www.emerson.emory.edu/services/latex/latex_169.html
+\footnotesize % Small font.
+
+\begin{multicols*}{4}
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Classes to derive}} \tn
+% Row 0
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Decision problems}}\\Constraint, ModelBuilder} \tn 
+% Row Count 2 (+ 2)
+% Row 1
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Minimization problems}}\\Constraint, Minimize, ModelBuilder} \tn 
+% Row Count 4 (+ 2)
+% Row 2
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Maximization problems}}\\Constraint, Maximize, ModelBuilder} \tn 
+% Row Count 6 (+ 2)
+% Row 3
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Need user-defined shared data}}\\AuxiliaryData} \tn 
+% Row Count 8 (+ 2)
+% Row 4
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Need user-defined solution display}}\\Print} \tn 
+% Row Count 10 (+ 2)
+% Row 5
+\end{tabularx}
+\par\addvspace{1.3em}
+
+\vfill
+%\columnbreak
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Macros}} \tn
+% Row 14
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{GHOST\_BENCH}}\\Displays search statistics.
+  Equivalent to 'GHOST\_DEBUG'.} \tn 
+% Row Count 1 (+ 1)
+% Row 15
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{GHOST\_TRACE}}\\Displays full trace
+  of the search.} \tn
+% Row Count 2 (+ 1)
+% Row 16
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{GHOST\_TRACE\_PARALLEL}}\\Write  in
+  seperated log files the trace of each thread search.} \tn 
+% Row Count 4 (+ 2)
+% Row 17
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{Version 6}  \tn 
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+\end{tabularx}
+\par\addvspace{1.3em}
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Method prefix meaning}} \tn
+% Row 14
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{required\_}}\\Overriding is mandatory.} \tn 
+% Row Count 1 (+ 1)
+% Row 15
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{optional\_}}\\Overriding         is
+  optional, depend of the needs.} \tn
+% Row Count 2 (+ 1)
+% Row 16
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{conditional\_}}\\Overriding      is
+  mandatory under some criteria.} \tn 
+% Row Count 4 (+ 2)
+% Row 17
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{expert\_}}\\Override  only  if  you
+  know what you are doing.} \tn 
+% Row Count 6 (+ 2)
+% Row 18
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{Version 6}  \tn 
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+\end{tabularx}
+\par\addvspace{1.3em}
+
+\vfill
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Compilation}} \tn
+% Row 14
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Compilation command line}}\\g++ -o your\_program -std=c++17 <list of your cpp files> -lghost -pthread} \tn 
+% Row Count 1 (+ 1)
+% Row 15
+\SetRowColor{white}   \mymulticolumn{1}{x{5.377cm}}{{\bf{GHOST  static
+      library}}\\Replace '-lghost' with '-lghost\_static'} \tn
+% Row Count 2 (+ 1)
+% Row 16
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{GHOST debug libraries}}\\'-lghostd'
+  and '-lghost\_staticd'} \tn 
+% Row Count 4 (+ 2)
+% Row 17
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{Enable    macros}}\\'-DGHOST\_BENCH'
+  for instance.} \tn 
+% Row Count 6 (+ 2)
+% Row 18
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{Version 6}  \tn 
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+\end{tabularx}
+\par\addvspace{1.3em}
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Options}}  \tn
+% Row 0
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{custom\_starting\_point}}\\Forces
+  starting from a custom candidate.} \tn 
+% Row Count 1 (+ 1)
+% Row 1
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{resume\_search}}\\Allows stop-and-resume searches.} \tn 
+% Row Count 6 (+ 5)
+% Row 2
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{parallel\_runs}}\\Enables parallel runs of the solver.} \tn 
+% Row Count 7 (+ 1)
+% Row 3
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{number\_threads}}\\Number        of
+  threads used for parallel runs. By default, the number of CPU cores.} \tn 
+% Row Count 8 (+ 1)
+% Row 4
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{print}}\\Allows custom solution and
+  candidate display.} \tn 
+% Row Count 10 (+ 2)
+% Row 5
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{tabu\_time\_local\_min}}\\Number of local moves a variable of a local minimum is marked tabu.} \tn 
+% Row Count 11 (+ 1)
+% Row 6
+\end{tabularx}
+\par\addvspace{1.3em}
+
+%\vfill
+%\columnbreak
+
+\begin{tabulary}{5.8cm}{C}
+  {\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\noindent
+      \hspace*{-6pt}\includegraphics[width=15cm]{../images/GHOST_banner.png}}
+  }
+\end{tabulary}
+
+
+\begin{tabularx}{5.377cm}{X}
+\SetRowColor{DarkBackground}
+\mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Options (continued)}} \tn
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{tabu\_time\_selected}}\\Number of local moves a selected variable is marked tabu.} \tn 
+% Row Count 12 (+ 1)
+% Row 7
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{reset\_threshold}}\\Number of variables marked as tabu required to trigger a reset.} \tn 
+% Row Count 13 (+ 1)
+% Row 8
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{restart\_threshold}}\\Trigger a resart every 'restart\_threshold' reset.} \tn 
+% Row Count 14 (+ 1)
+% Row 9
+\SetRowColor{white}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{percent\_to\_reset}}\\Percentage of variables to randomly change the value at each reset.} \tn 
+% Row Count 15 (+ 1)
+% Row 10
+\SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{number\_start\_samplings}}\\Number of candadites the solver randomly draw, if 'custom\_starting\_point' and 'resume\_search' are false.} \tn 
+% Row Count 17 (+ 2)
+% Row 11
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{Version 6}  \tn 
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+\end{tabularx}
+\par\addvspace{1.3em}
+
+
+% \begin{tabularx}{5.377cm}{X}
+% \SetRowColor{DarkBackground}
+% \mymulticolumn{1}{x{5.377cm}}{\bf\textcolor{white}{Drupal Coding Standards}}  \tn
+% % Row 0
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{{\bf{CSS}} \seqsplit{http://drupal.org/node/302199}} \tn 
+% % Row Count 1 (+ 1)
+% % Row 1
+% \SetRowColor{white}
+% \mymulticolumn{1}{x{5.377cm}}{{\bf{Markup}} \seqsplit{http://groups.drupal.org/node/6355}} \tn 
+% % Row Count 2 (+ 1)
+% % Row 2
+% \SetRowColor{LightBackground}
+% \mymulticolumn{1}{x{5.377cm}}{{\bf{PHP}} \seqsplit{http://drupal.org/coding-standards}} \tn 
+% % Row Count 3 (+ 1)
+% % Row 3
+% \SetRowColor{white}
+% \mymulticolumn{1}{x{5.377cm}}{{\bf{Accessibility}} \seqsplit{http://groups.drupal.org/node/18595}} \tn 
+% % Row Count 5 (+ 2)
+% \hhline{>{\arrayrulecolor{DarkBackground}}-}
+% \end{tabularx}
+% \par\addvspace{1.3em}
+
+
+% That's all folks
+\end{multicols*}
+
+\end{document}
