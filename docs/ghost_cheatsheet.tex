@@ -70,7 +70,8 @@
 \definecolor{TextColor}{HTML}{333333}
 \definecolor{DarkBackground}{HTML}{458FFF}
 \definecolor{LightBackground}{HTML}{DFEBFF}
-\setmainfont{Ubuntu Medium}
+%\setmainfont{Ubuntu Medium}
+\setmainfont{Noto Sans}
 \setmonofont{Ubuntu Mono}% Ubuntu Mono as 'typewriter' - use \ttfamily or \texttt{}
 \color{TextColor}
 
@@ -82,6 +83,12 @@
   \begin{center}
     \hspace{-3cm}
     {\fontsize{40}{50}\selectfont \bf{\textcolor{DarkBackground}{\textrm{GHOST Cheat Sheet}}}}
+    \hspace{1cm}
+    \begin{tabulary}{5.8cm}{C}
+      {\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\noindent
+      \includegraphics[width=10cm]{../images/GHOST_banner.png}}
+      }
+    \end{tabulary}
   \end{center}    
 }
 
@@ -284,30 +291,34 @@
 % Row Count 7 (+ 1)
 % Row 3
 \SetRowColor{white}
-\mymulticolumn{1}{x{5.377cm}}{{\bf{number\_threads}}\\Number        of
-  threads used for parallel runs. By default, the number of CPU cores.} \tn 
+\mymulticolumn{1}{x{5.377cm}}{{\bf{enable\_optimization\_guidance}}\\Uses the objective function as a plateau tie-breaker.} \tn 
 % Row Count 8 (+ 1)
 % Row 4
 \SetRowColor{LightBackground}
+\mymulticolumn{1}{x{5.377cm}}{{\bf{number\_threads}}\\Number        of
+  threads used for parallel runs. By default, the number of CPU cores.} \tn 
+% Row Count 8 (+ 1)
+% Row 5
+\SetRowColor{white}
 \mymulticolumn{1}{x{5.377cm}}{{\bf{print}}\\Allows custom solution and
   candidate display.} \tn 
 % Row Count 10 (+ 2)
-% Row 5
-\SetRowColor{white}
+% Row 6
+\SetRowColor{LightBackground}
 \mymulticolumn{1}{x{5.377cm}}{{\bf{tabu\_time\_local\_min}}\\Number of local moves a variable of a local minimum is marked tabu.} \tn 
 % Row Count 11 (+ 1)
-% Row 6
+% Row 7
 \end{tabularx}
 \par\addvspace{1.3em}
 
 %\vfill
 %\columnbreak
 
-\begin{tabulary}{5.8cm}{C}
-  {\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\noindent
-      \hspace*{-6pt}\includegraphics[width=15cm]{../images/GHOST_banner.png}}
-  }
-\end{tabulary}
+% \begin{tabulary}{5.8cm}{C}
+%   {\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\noindent
+%       \hspace*{-6pt}\includegraphics[width=15cm]{../images/GHOST_banner.png}}
+%   }
+% \end{tabulary}
 
 
 \begin{tabularx}{5.377cm}{X}
@@ -330,7 +341,7 @@
 % Row Count 15 (+ 1)
 % Row 10
 \SetRowColor{LightBackground}
-\mymulticolumn{1}{x{5.377cm}}{{\bf{percent\_chance\_escape\_plateau}}\\Percentage of chance to espace a plateau rather than exploring it.} \tn 
+\mymulticolumn{1}{x{5.377cm}}{{\bf{percent\_chance\_force\_trying\_\\on\_plateau}}\\Percentage of chance to espace a plateau rather than exploring it.} \tn 
 % Row Count 17 (+ 2)
 % Row 11
 \SetRowColor{white}
